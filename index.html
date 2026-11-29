@@ -753,3 +753,79 @@ document.querySelectorAll('.q .opt').forEach(function(btn){
   });
 });
 document.addEventListener('click',function(e){
+  var star=e.target.closest?e.target.closest('[data-star]'):null;
+  if(star){
+    var id=star.getAttribute('data-star');
+    var i=state.starred.indexOf(id);
+    if(i>-1){state.starred.splice(i,1);toast('Removed from My shortlist.');}
+    else{state.starred.push(id);toast('Saved to My shortlist.');}
+    save();renderFinder();renderRail();renderMyList();
+    return;
+  }
+  var chip=e.target.closest?e.target.closest('[data-filter]'):null;
+  if(chip){
+    curFilter=chip.getAttribute('data-filter');
+    document.querySelectorAll('[data-filter]').forEach(function(c){c.classList.toggle('on',c===chip);});
+    renderCompare();
+    return;
+  }
+  var g=e.target.closest?e.target.closest('[data-guide]'):null;
+  if(g){
+    var gd=GUIDES[parseInt(g.getAttribute('data-guide'),10)];
+    $('sheetTitle').textContent=gd.t;
+    $('sheetBody').innerHTML=gd.b;
+    $('sheet').classList.add('open');
+  }
+});
+$('sortSel').addEventListener('change',renderCompare);
+$('retakeBtn').addEventListener('click',function(){
+  state.answers={use:'music',battery:'40',mic:'yes',taste:'bass'};
+  save();syncControls();renderFinder();renderRail();renderCompare();
+  scrollToEl($('finder'));
+  toast('Finder reset — answer the 4 questions again.');
+});
+$('sheetX').addEventListener('click',function(){$('sheet').classList.remove('open');});
+$('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))$('sheet').classList.remove('open');});
+$('targetBtn').addEventListener('click',function(){
+  var v=parseInt($('targetIn').value,10);
+  if(!v||v<500||v>1499){toast('Enter a target price between ₹500 and ₹1,499.');return;}
+  state.target=v;save();syncControls();
+  toast('Target price '+inr(v)+' saved on this device.');
+});
+$('copyBtn').addEventListener('click',function(){
+  var top=PHONES.slice().sort(rankCmp)[0];
+  var txt='SoundKit — my headphone pick\nTop pick: '+top.name+' — '+inr(top.price)+', '+top.battery+'h battery, '+top.driver+'mm drivers, finder score '+finderScore(top)+'/100\nDeal: boAt Rockerz 430 Gen 2 at ₹1,199 (list ₹1,499, lowest ₹999) — good time to buy, ₹300 below list.\nCheapest per hour: Zebronics Zeb-Thunder, ₹15/hour. Best battery: Infinity Glide 510, 72h. Lightest: Philips TAH4205, 150g.\nPrices checked 29 Nov 2026. Other prices indicative — check the listing before buying.';
+  function done(){toast('Summary copied.');}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,done);}
+    else{
+      var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);done();
+    }
+  }catch(e){done();}
+});
+$('removeSamplesBtn').addEventListener('click',function(){
+  state.starred=[];state.target=null;
+  state.answers={use:'music',battery:'40',mic:'yes',taste:'bass'};
+  state.eq={bass:7,mids:6,treble:6};
+  save();syncControls();renderAll();
+  toast('Samples removed — finder and faders reset.');
+});
+var eraseArmed=false,eraseTimer=null;
+$('eraseBtn').addEventListener('click',function(){
+  if(!eraseArmed){
+    eraseArmed=true;$('eraseBtn').textContent='Tap again to erase everything';
+    eraseTimer=setTimeout(function(){eraseArmed=false;$('eraseBtn').textContent='Erase everything';},3500);
+    return;
+  }
+  if(eraseTimer)clearTimeout(eraseTimer);
+  eraseArmed=false;$('eraseBtn').textContent='Erase everything';
+  try{localStorage.removeItem(KEY);}catch(e){}
+  state=load();curFilter='all';
+  document.querySelectorAll('[data-filter]').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-filter')==='all');});
+  $('sortSel').value='score';
+  syncControls();renderAll();
+  toast('All SoundKit data erased.');
+});
+/* ---------- intro + coach ---------- */
