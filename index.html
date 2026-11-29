@@ -585,3 +585,52 @@ function tasteLabel(t){return t==='bass'?'bass-heavy':t;}
 function reasons(h){
   var a=state.answers,r=[],need=parseInt(a.battery,10);
   var wantTaste=a.taste==='bass'?'bass-heavy':a.taste;
+  if(h.taste===wantTaste)r.push('Matches your '+tasteLabel(a.taste)+' taste.');
+  else r.push('Close to your '+tasteLabel(a.taste)+' taste — this one is '+h.taste+'.');
+  if(h.battery>=need)r.push(h.battery+'h battery clears your '+need+'h+ bar.');
+  else r.push(h.battery+'h battery is under your '+need+'h+ bar — charge it more often.');
+  if(a.use==='music')r.push(h.driver+'mm drivers — built for music.');
+  else if(a.use==='calls')r.push('Bluetooth '+h.bt+' keeps calls steady.');
+  else if(a.use==='gaming')r.push(h.id==='r430'?'BEAST mode, 40ms latency — made for gaming.':'Bluetooth '+h.bt+' — fine for casual play.');
+  else r.push(h.battery>=50?'Big battery for long days out.':h.weight<170?'Light at '+h.weight+'g for the commute.':'A steady commuter pick.');
+  r.push(inr(perHour(h))+' per hour of battery — '+(perHour(h)<=20?'great value.':perHour(h)<=30?'fair value.':'pricey per hour.'));
+  return r;
+}
+function starSVG(saved){
+  return '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+}
+function hpSVG(){
+  return '<svg width="120" height="72" viewBox="0 0 120 72" aria-hidden="true"><path d="M28 62 V38 a32 32 0 0 1 64 0 V62" fill="none" stroke="#2b2118" stroke-width="7" stroke-linecap="round"/><rect x="16" y="36" width="24" height="30" rx="12" fill="#2b2118"/><rect x="80" y="36" width="24" height="30" rx="12" fill="#2b2118"/><rect x="24" y="42" width="8" height="18" rx="4" fill="#b07d3c"/><rect x="88" y="42" width="8" height="18" rx="4" fill="#b07d3c"/></svg>';
+}
+/* ---------- render: finder ---------- */
+function renderFinder(){
+  var sorted=PHONES.slice().sort(rankCmp).slice(0,3);
+  var a=state.answers;
+  var useWord={music:'music',calls:'calls',gaming:'gaming',commute:'commute'}[a.use];
+  $('finderLine').textContent='Your top 3, ranked for '+useWord+' · '+a.battery+'h+ battery · '+tasteLabel(a.taste)+' taste.';
+  var html='';
+  sorted.forEach(function(h,i){
+    var sc=finderScore(h);
+    var rs=reasons(h).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+    html+='<div class="card pick'+(i===0?' first':'')+'">'
+      +'<div class="rank">'+(i===0?'Best for you':(i===1?'Runner-up':'Third pick'))+'</div>'
+      +'<div class="name">'+esc(h.name)+(h.rec?' <span class="badge">Recommended</span>':'')+'</div>'
+      +'<div class="price">'+inr(h.price)+' <small>· '+h.battery+'h · '+h.driver+'mm · BT '+h.bt+'</small></div>'
+      +'<ul>'+rs+'</ul>'
+      +'<div class="foot"><span class="score-pill">Finder score '+sc+'/100</span><span class="score-pill">EQ match '+eqMatch(h)+'%</span>'
+      +'<button class="star-btn'+(state.starred.indexOf(h.id)>-1?' saved':'')+'" type="button" data-star="'+h.id+'" aria-label="Save '+esc(h.name)+' to My shortlist">'+starSVG()+'</button></div>'
+      +'</div>';
+  });
+  $('finderTop').innerHTML=html;
+}
+/* ---------- render: rail ---------- */
+function renderRail(){
+  var top=PHONES.slice().sort(combinedCmp).slice(0,5);
+  var html='';
+  top.forEach(function(h,i){
+    html+='<article class="card rcard" data-id="'+h.id+'">'
+      +'<div class="art">'+hpSVG()+'</div>'
+      +'<div class="name">'+esc(h.name)+(h.rec?' <span class="badge">Best value</span>':'')+'</div>'
+      +'<div class="specs">'+h.battery+'h battery · '+h.driver+'mm drivers · BT '+h.bt+' · '+h.weight+'g</div>'
+      +'<div class="rowline"><span class="price">'+inr(h.price)+'</span><span class="match">Match <b>'+eqMatch(h)+'%</b></span></div>'
+      +'<div class="rowline"><span class="score-pill">Finder '+finderScore(h)+'/100</span>'
