@@ -829,3 +829,45 @@ $('eraseBtn').addEventListener('click',function(){
   toast('All SoundKit data erased.');
 });
 /* ---------- intro + coach ---------- */
+var COACH=[
+ {t:'Answer 4 questions, get 3 picks',b:'Tell SoundKit what you listen to, how much battery you need, whether the mic matters, and what sound you like. It ranks 10 headphones under ₹1,500 for you.'},
+ {t:'Tune the EQ desk, watch the list move',b:'The three faders are your taste in sound. Move one and every card re-ranks live — the match % shows how close each pair sits to your settings.'},
+ {t:'Everything stays on your device',b:'Your stars, target price and answers live in this browser only. No account, no server, nothing leaves your phone or laptop.'}
+];
+var coachStep=0;
+function showCoach(){
+  coachStep=0;renderCoach();$('coach').classList.add('open');
+}
+function renderCoach(){
+  $('coachTitle').textContent=COACH[coachStep].t;
+  $('coachBody').textContent=COACH[coachStep].b;
+  $('coachNext').textContent=coachStep===2?'Done':'Next';
+  document.querySelectorAll('#coachDots i').forEach(function(d,i){d.classList.toggle('on',i<=coachStep);});
+}
+$('coachNext').addEventListener('click',function(){
+  if(coachStep<2){coachStep++;renderCoach();}
+  else{$('coach').classList.remove('open');state.coached=true;save();}
+});
+$('coachSkip').addEventListener('click',function(){$('coach').classList.remove('open');state.coached=true;save();});
+function hideIntro(){
+  $('intro').classList.add('hide');
+  state.seen=true;save();
+  if(!state.coached)setTimeout(showCoach,600);
+}
+$('introSkip').addEventListener('click',hideIntro);
+(function introRun(){
+  var dur=state.seen?1200:4000;
+  if(state.seen){$('intro').classList.add('quick');$('introNote').textContent='Welcome back — quick intro.';}
+  var bar=$('introBar');
+  bar.style.transition='width '+dur+'ms linear';
+  requestAnimationFrame(function(){bar.style.width='100%';});
+  setTimeout(hideIntro,dur);
+})();
+/* ---------- init ---------- */
+syncControls();
+renderAll();
+window.SoundKit={state:function(){return state;},PHONES:PHONES,PRICE_POINTS:PRICE_POINTS,finderScore:finderScore,eqMatch:eqMatch,combined:combined,perHour:perHour,filteredList:filteredList,renderAll:renderAll};
+})();
+</script>
+</body>
+</html>
