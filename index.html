@@ -94,3 +94,49 @@ section{padding:34px 0 8px}
 .deal-card .meter{flex:none;width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--amber),var(--terra));display:flex;align-items:center;justify-content:center;color:#fff}
 .deal-txt{flex:1;min-width:220px}
 .deal-txt .big{font-family:Fraunces,serif;font-size:1.5rem;font-weight:900}
+.deal-txt .big s{color:var(--ink2);font-size:1.05rem;font-weight:600;margin-left:8px}
+.deal-txt .big .save{color:var(--terra);font-size:.95rem;font-family:Inter,sans-serif;font-weight:800;margin-left:8px}
+/* --- stats strip --- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.stat{padding:16px 18px}
+.stat .n{font-family:Fraunces,serif;font-size:1.45rem;font-weight:900}
+.stat .l{font-size:.82rem;color:var(--ink2);font-weight:600}
+/* --- finder --- */
+.finder{padding:20px}
+.q{margin-bottom:18px}
+.q h3{margin-bottom:8px}
+.q .opts{display:flex;gap:8px;flex-wrap:wrap}
+.q .opt{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;font-weight:600;font-size:.92rem;text-align:left}
+.q .opt small{display:block;font-weight:500;color:var(--ink2);font-size:.8rem}
+.q .opt.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.q .opt.on small{color:#d8c3a0}
+.finder-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.pick{padding:18px;position:relative;display:flex;flex-direction:column;gap:6px}
+.pick.first{border:2px solid var(--bronze);background:linear-gradient(180deg,#fffaf0,var(--card))}
+.pick .rank{font-family:Fraunces,serif;font-size:.85rem;font-weight:900;color:var(--bronze);letter-spacing:.1em;text-transform:uppercase}
+.pick .name{font-family:Fraunces,serif;font-size:1.25rem;font-weight:700;line-height:1.2}
+.pick .price{font-size:1.35rem;font-weight:800}
+.pick .price small{font-size:.8rem;color:var(--ink2);font-weight:600}
+.pick ul{margin:6px 0;padding-left:18px;font-size:.9rem;color:var(--ink2)}
+.pick ul li{margin-bottom:3px}
+.pick .foot{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.score-pill{background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:800}
+.star-btn{margin-left:auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center}
+.star-btn svg{fill:none;stroke:var(--bronze);stroke-width:2}
+.star-btn.saved{background:var(--amber)}
+.star-btn.saved svg{fill:#fff;stroke:#fff}
+/* --- EQ console --- */
+.console{background:linear-gradient(160deg,var(--espresso2),var(--espresso) 60%,#170f08);color:var(--cream);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.console h2{color:var(--cream)}
+.console .muted{color:#cbb694}
+.faders{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.fader label{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem;margin-bottom:8px}
+.fader label output{font-family:Fraunces,serif;font-size:1.15rem;color:var(--amber)}
+.fader input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--amber) var(--fill,50%),rgba(247,234,208,.18) var(--fill,50%));outline:none}
+.fader input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--cream);border:4px solid var(--amber);box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}
+.fader input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--cream);border:4px solid var(--amber);cursor:pointer}
+.fader .ticks{display:flex;justify-content:space-between;font-size:.72rem;color:#a68f6d;margin-top:6px}
+.fader .desc{font-size:.85rem;color:#cbb694;margin-top:8px}
+.eq-note{margin-top:16px;font-size:.92rem;color:#e8d9bd;border-top:1px solid rgba(247,234,208,.18);padding-top:14px}
+/* --- shortlist rail --- */
