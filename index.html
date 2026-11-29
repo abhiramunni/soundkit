@@ -634,3 +634,68 @@ function renderRail(){
       +'<div class="specs">'+h.battery+'h battery · '+h.driver+'mm drivers · BT '+h.bt+' · '+h.weight+'g</div>'
       +'<div class="rowline"><span class="price">'+inr(h.price)+'</span><span class="match">Match <b>'+eqMatch(h)+'%</b></span></div>'
       +'<div class="rowline"><span class="score-pill">Finder '+finderScore(h)+'/100</span>'
+      +'<button class="star-btn'+(state.starred.indexOf(h.id)>-1?' saved':'')+'" type="button" data-star="'+h.id+'" aria-label="Save '+esc(h.name)+' to My shortlist">'+starSVG()+'</button></div>'
+      +'</article>';
+  });
+  $('railEl').innerHTML=html;
+  var best=PHONES.slice().sort(combinedCmp)[0];
+  $('eqNote').textContent='Right now the desk is set to Bass '+state.eq.bass+' · Mids '+state.eq.mids+' · Treble '+state.eq.treble+'. The '+best.name+' sits closest to it at '+eqMatch(best)+'% match.';
+}
+/* ---------- render: compare ---------- */
+var curFilter='all';
+function filteredList(){
+  var list=PHONES.slice();
+  if(curFilter==='under1000')list=list.filter(function(h){return h.price<1000;});
+  else if(curFilter==='battery50')list=list.filter(function(h){return h.battery>=50;});
+  else if(curFilter==='mic')list=list.filter(function(h){return h.btN>=5.3;});
+  var sort=$('sortSel').value;
+  if(sort==='price')list.sort(function(a,b){return a.price-b.price||b.battery-a.battery;});
+  else if(sort==='battery')list.sort(function(a,b){return b.battery-a.battery||a.price-b.price;});
+  else if(curFilter==='light')list.sort(function(a,b){return a.weight-b.weight;});
+  else list.sort(rankCmp);
+  return list;
+}
+function renderCompare(){
+  var list=filteredList();
+  var html='';
+  list.forEach(function(h){
+    html+='<tr'+(h.rec?' class="rec"':'')+' data-id="'+h.id+'"><td><span class="nm">'+esc(h.name)+'</span>'+(h.rec?' <span class="badge">Best value</span>':'')+'<br><span class="sub2">'+esc(h.note)+'</span></td>'
+      +'<td class="num"><b>'+inr(h.price)+'</b></td>'
+      +'<td class="num">'+h.battery+'h</td><td class="num">'+h.driver+'mm</td><td class="num">'+h.bt+'</td>'
+      +'<td class="num">'+h.weight+'g</td><td>'+h.mic+'</td><td>'+h.warranty+'</td>'
+      +'<td class="num">'+inr(perHour(h))+'/h</td><td class="num"><b>'+finderScore(h)+'</b></td></tr>';
+  });
+  $('compareBody').innerHTML=html;
+  $('compareCount').textContent='Showing '+list.length+' of 10 headphones.';
+}
+/* ---------- render: deal chart ---------- */
+function drawChart(){
+  var cv=$('dealChart');
+  var ctx=null;
+  try{ctx=cv.getContext&&cv.getContext('2d');}catch(e){ctx=null;}
+  if(!ctx)return;
+  var W=cv.width,H=cv.height,padL=44,padR=16,padT=16,padB=30;
+  var min=900,max=1550;
+  function X(i){return padL+(W-padL-padR)*i/(PRICE_POINTS.length-1);}
+  function Y(p){return padT+(H-padT-padB)*(1-(p-min)/(max-min));}
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(247,234,208,.18)';ctx.lineWidth=1;
+  [1000,1200,1400].forEach(function(v){
+    ctx.beginPath();ctx.moveTo(padL,Y(v));ctx.lineTo(W-padR,Y(v));ctx.stroke();
+    ctx.fillStyle='#a68f6d';ctx.font='11px Inter,sans-serif';ctx.fillText('₹'+v.toLocaleString('en-IN'),2,Y(v)+4);
+  });
+  ctx.beginPath();ctx.strokeStyle='#d9a441';ctx.lineWidth=3;ctx.lineJoin='round';
+  PRICE_POINTS.forEach(function(pt,i){if(i===0)ctx.moveTo(X(i),Y(pt.p));else ctx.lineTo(X(i),Y(pt.p));});
+  ctx.stroke();
+  PRICE_POINTS.forEach(function(pt,i){
+    ctx.beginPath();ctx.arc(X(i),Y(pt.p),5,0,Math.PI*2);ctx.fillStyle='#c05b2e';ctx.fill();
+    ctx.fillStyle='#f7ead0';ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='center';
+    ctx.fillText('₹'+pt.p.toLocaleString('en-IN'),X(i),Y(pt.p)-10);
+    ctx.font='11px Inter,sans-serif';ctx.fillStyle='#cbb694';ctx.fillText(pt.d,X(i),H-10);
+  });
+  ctx.textAlign='left';
+}
+/* ---------- render: guides + my list ---------- */
+function renderGuides(){
+  var icons=[
+   '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/></svg>',
