@@ -380,3 +380,70 @@ footer .fine{border-top:1px solid var(--line);padding-top:16px}
       <option value="battery">Sort: battery, high to low</option>
     </select>
   </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Headphones</th><th>Price</th><th>Battery</th><th>Driver</th><th>Bluetooth</th><th>Weight</th><th>Mic</th><th>Warranty</th><th>₹ / hour</th><th>Score</th></tr></thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+  </div>
+  <p class="small muted" id="compareCount" style="margin-top:10px">Showing 10 of 10 headphones.</p>
+</section>
+<!-- deal watch -->
+<section class="wrap" id="deal">
+  <div class="sec-head">
+    <div><p class="eyebrow">Step 5 · Deal watch</p><h2>Is now a good time to buy?</h2>
+    <p class="muted" style="margin:0">The Rockerz 430 Gen 2 price, tracked. SoundKit cannot check live prices — it can only show what was seen, and when.</p></div>
+  </div>
+  <div class="card dealwatch">
+    <div class="chartbox">
+      <h3>boAt Rockerz 430 Gen 2 — price history</h3>
+      <canvas id="dealChart" width="560" height="180" aria-label="Price history chart: 999 rupees on 17 October 2026, 1499 on 23 November 2026, 1199 on 28 November 2026"></canvas>
+      <p class="small" id="dealFallback" style="color:#d8c3a0;margin:10px 0 0">17 Oct 2026 — ₹999 · 23 Nov 2026 — ₹1,499 · 28 Nov 2026 — ₹1,199</p>
+    </div>
+    <div class="verdictbox">
+      <span class="badge">Verdict</span>
+      <p class="verdict" id="dealVerdict">Good time to buy — ₹300 below list, ₹200 above its lowest.</p>
+      <p class="small muted">List price ₹1,499. It touched ₹999 once, on 17 Oct 2026. At ₹1,199 you are paying ₹200 more than the best-ever price and ₹300 less than list. If you can wait for a sale, you might save ₹200. If you need headphones this week, this is a fair price.</p>
+      <div class="target-form">
+        <input id="targetIn" type="number" min="500" max="1499" step="10" placeholder="Your target price, e.g. 1099" aria-label="Target price in rupees">
+        <button class="btn gold" id="targetBtn" type="button">Set alert</button>
+      </div>
+      <p class="small" id="targetNote" style="margin-top:10px">No alert set. Type a price and tap Set alert — it is saved on this device only.</p>
+      <p class="small muted">Honest note: this alert lives only on your device. SoundKit cannot check the store for you, so check the listing yourself before buying.</p>
+    </div>
+  </div>
+</section>
+
+<!-- photo band -->
+<section class="wrap">
+  <div class="band">
+    <img src="soundkit-flatlay.webp" alt="Top-down flat-lay of headphones, phone, notebook and filter coffee in a steel tumbler on warm linen in golden light" loading="lazy">
+    <div class="cap">
+      <p class="eyebrow" style="color:var(--amber)">The daily carry</p>
+      <h2>Headphones, phone, notebook, coffee.</h2>
+      <p style="margin:0;color:#e8d9bd">That is the whole setup. The right pair is the one you forget you are wearing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- my shortlist -->
+<section class="wrap" id="mylist">
+  <div class="sec-head">
+    <div><p class="eyebrow">Your picks</p><h2>My shortlist <span class="small muted" id="myCount">(0 saved)</span></h2>
+    <p class="muted" style="margin:0">Star any pair on this page and it stays here, saved on this device.</p></div>
+  </div>
+  <div id="myList"><div class="card empty">Nothing saved yet — tap the star on any pair to keep it here.</div></div>
+</section>
+
+<!-- guides -->
+<section class="wrap" id="guides">
+  <div class="sec-head">
+    <div><p class="eyebrow">Before you buy</p><h2>Six things worth knowing.</h2>
+    <p class="muted" style="margin:0">Plain words, no audio jargon. Tap any card for the short version.</p></div>
+  </div>
+  <div class="guides" id="guideGrid"></div>
+</section>
+<!-- settings -->
+<section class="wrap" id="settings">
+  <div class="sec-head">
+    <div><p class="eyebrow">Settings</p><h2>Your data stays yours.</h2>
