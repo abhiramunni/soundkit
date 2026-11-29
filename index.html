@@ -49,3 +49,48 @@ section{padding:34px 0 8px}
 /* --- intro --- */
 #intro{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 100% at 50% 0%,#4a3320 0%,var(--espresso) 55%,#170f08 100%);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease,visibility .6s}
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro .wave{display:flex;align-items:flex-end;gap:6px;height:64px;margin-bottom:18px}
+#intro .wave i{width:7px;border-radius:99px;background:linear-gradient(180deg,var(--amber),var(--terra));animation:wave 1s ease-in-out infinite}
+#intro .wave i:nth-child(1){height:22px;animation-delay:0s}
+#intro .wave i:nth-child(2){height:44px;animation-delay:.12s}
+#intro .wave i:nth-child(3){height:64px;animation-delay:.24s}
+#intro .wave i:nth-child(4){height:48px;animation-delay:.36s}
+#intro .wave i:nth-child(5){height:30px;animation-delay:.48s}
+#intro .wave i:nth-child(6){height:56px;animation-delay:.6s}
+#intro .wave i:nth-child(7){height:26px;animation-delay:.72s}
+@keyframes wave{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+#intro h1{color:var(--cream);margin:0;font-size:clamp(2.6rem,9vw,4.4rem)}
+#intro h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:rise .6s ease forwards}
+#intro h1 span:nth-child(1){animation-delay:.15s}#intro h1 span:nth-child(2){animation-delay:.28s}
+#intro h1 span:nth-child(3){animation-delay:.41s}#intro h1 span:nth-child(4){animation-delay:.54s}
+#intro h1 span:nth-child(5){animation-delay:.67s}#intro h1 span:nth-child(6){animation-delay:.8s}
+#intro h1 span:nth-child(7){animation-delay:.93s}#intro h1 span:nth-child(8){animation-delay:1.06s}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro .tag{opacity:0;animation:fadein .8s ease 1.3s forwards;color:#d8c3a0}
+@keyframes fadein{to{opacity:1}}
+#introBarWrap{width:min(280px,70vw);height:5px;border-radius:99px;background:rgba(247,234,208,.22);margin:26px 0 10px;overflow:hidden}
+#introBar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--terra))}
+#introSkip{position:absolute;right:18px;bottom:18px;background:transparent;border:1.5px solid rgba(247,234,208,.6);color:var(--cream);border-radius:999px;padding:9px 18px;font-weight:700}
+#intro.quick #introBarWrap{display:none}
+/* --- masthead --- */
+.mast{position:sticky;top:0;z-index:40;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mast-in{display:flex;align-items:center;gap:12px;padding:11px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:900;font-size:1.35rem;text-decoration:none;color:var(--ink)}
+.logo svg{flex:none}
+.mast nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.mast nav a{font-size:.84rem;font-weight:700;color:var(--ink2);text-decoration:none;padding:7px 11px;border-radius:999px}
+.mast nav a:hover{background:var(--paper2);color:var(--ink)}
+/* --- hero --- */
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translateX(0)}to{transform:scale(1.12) translateX(-1.5%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,15,8,.05) 30%,rgba(23,15,8,.78) 88%)}
+.hero-in{position:relative;color:#fdf8ee;padding:28px;max-width:640px}
+.hero-in h1{color:#fdf8ee}
+.hero-in .sub{color:#e8d9bd;font-size:1.05rem;max-width:520px}
+.hero-in .eyebrow{color:var(--amber)}
+.deal{position:relative;margin-top:-46px;z-index:5}
+.deal-card{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:18px 20px}
+.deal-card .meter{flex:none;width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--amber),var(--terra));display:flex;align-items:center;justify-content:center;color:#fff}
+.deal-txt{flex:1;min-width:220px}
+.deal-txt .big{font-family:Fraunces,serif;font-size:1.5rem;font-weight:900}
