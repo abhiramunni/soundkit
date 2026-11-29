@@ -317,3 +317,66 @@ footer .fine{border-top:1px solid var(--line);padding-top:16px}
       </div>
     </div>
     <div class="finder-foot">
+      <span class="small muted" id="finderLine">Your top 3, ranked for music · 40h+ battery · bass-heavy taste.</span>
+    </div>
+    <div class="top3" id="finderTop"></div>
+  </div>
+</section>
+
+<!-- EQ console -->
+<section class="wrap" id="eq">
+  <div class="console">
+    <p class="eyebrow" style="color:var(--amber)">Step 2 · The EQ console</p>
+    <h2>Tune it like a mixing desk.</h2>
+    <p class="muted">Every headphone has its own sound shape. Move a fader and the shortlist below re-ranks live by how close each pair sits to your taste. The match % on each card is the closeness score.</p>
+    <div class="faders">
+      <div class="fader">
+        <label for="eqBass">Bass <output id="eqBassVal">7</output></label>
+        <input type="range" id="eqBass" min="0" max="10" step="1" value="7" aria-label="Bass level">
+        <div class="ticks"><span>0 · thin</span><span>10 · heavy</span></div>
+        <p class="desc">Low end — drums, bass guitar, movie rumble.</p>
+      </div>
+      <div class="fader">
+        <label for="eqMids">Mids <output id="eqMidsVal">6</output></label>
+        <input type="range" id="eqMids" min="0" max="10" step="1" value="6" aria-label="Mids level">
+        <div class="ticks"><span>0 · distant</span><span>10 · forward</span></div>
+        <p class="desc">Voices, guitars, podcasts — where speech lives.</p>
+      </div>
+      <div class="fader">
+        <label for="eqTreble">Treble <output id="eqTrebleVal">6</output></label>
+        <input type="range" id="eqTreble" min="0" max="10" step="1" value="6" aria-label="Treble level">
+        <div class="ticks"><span>0 · soft</span><span>10 · crisp</span></div>
+        <p class="desc">High end — cymbals, clarity, fine detail.</p>
+      </div>
+    </div>
+    <p class="eq-note" id="eqNote">Right now the desk is set to Bass 7 · Mids 6 · Treble 6 — a warm, bass-friendly shape. The boAt Rockerz 430 Gen 2 sits closest to it at 97% match.</p>
+  </div>
+</section>
+<!-- shortlist rail -->
+<section class="wrap" id="rail">
+  <div class="sec-head">
+    <div><p class="eyebrow">Step 3 · The shortlist</p><h2>Your five, re-ranked by the desk.</h2>
+    <p class="muted" style="margin:0">Finder score and EQ match blended together. Swipe sideways. Tap the star to keep a pair in My shortlist.</p></div>
+  </div>
+  <div class="rail" id="railEl"></div>
+  <p class="helper"><b>How the match % works:</b> each headphone has a sound shape (bass / mids / treble out of 10). The match % is how close that shape sits to your faders — 100% means an exact match. Prices are indicative except the Rockerz 430 Gen 2 at ₹1,199, verified 29 Nov 2026.</p>
+</section>
+
+<!-- compare -->
+<section class="wrap" id="compare">
+  <div class="sec-head">
+    <div><p class="eyebrow">Step 4 · Compare them all</p><h2>Ten pairs, one table.</h2>
+    <p class="muted" style="margin:0">Score is your finder score for the answers above. The Rockerz 430 Gen 2 carries the Best value badge — ₹1,199 for 60 hours and 50mm drivers.</p></div>
+  </div>
+  <div class="tools" role="group" aria-label="Filters">
+    <button class="chip on" type="button" data-filter="all">All · 10</button>
+    <button class="chip" type="button" data-filter="under1000">Under ₹1,000 · 3</button>
+    <button class="chip" type="button" data-filter="battery50">Best battery (50h+) · 4</button>
+    <button class="chip" type="button" data-filter="mic">Best mic (BT 5.3+) · 4</button>
+    <button class="chip" type="button" data-filter="light">Lightest first · 10</button>
+    <select id="sortSel" aria-label="Sort the table">
+      <option value="score">Sort: finder score</option>
+      <option value="price">Sort: price, low to high</option>
+      <option value="battery">Sort: battery, high to low</option>
+    </select>
+  </div>
