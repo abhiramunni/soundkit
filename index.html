@@ -527,3 +527,61 @@ var GUIDES=[
  {t:'The burn-in myth', b:'<p>Some sellers say new headphones need 40 hours of &ldquo;burn-in&rdquo; before they sound right. For budget pairs, that is mostly a story.</p><ol><li>What actually changes in the first days is your ears getting used to the sound.</li><li>If a pair sounds harsh or muddy on day one, it will still sound harsh or muddy on day ten.</li><li>Judge a pair in the first hour, inside the return window — not after it.</li></ol>'},
  {t:'Battery care that actually helps', b:'<p>Lithium batteries age fastest when kept at 100% or 0% for weeks.</p><ol><li>Charge to about 80% for daily use when you can.</li><li>Do not leave the pair plugged in overnight every night.</li><li>If you will not use them for a month, leave them near half charge.</li><li>Heat is the real enemy — never leave them in a parked car or in direct sun.</li></ol>'},
  {t:'Test the mic before your first call', b:'<p>Do this once, in two minutes, and you will never be the person everyone asks to repeat themselves.</p><ol><li>Record a 20-second voice note in a normal room, then in a noisy one.</li><li>Play it back on another device, not on the headphones.</li><li>Ask a friend: can you hear me clearly, and is there echo?</li><li>If calls sound distant, move the mic side closer and try again.</li></ol>'},
+ {t:'Warranty claim steps', b:'<p>Keep the bill. Every claim below starts with it.</p><ol><li>Photograph the bill and the box (with the serial number) on day one.</li><li>Register the product on the maker&rsquo;s site if it offers registration.</li><li>For a fault in the first days, ask the seller for a replacement first — it is usually faster than a warranty repair.</li><li>For a later fault, raise the claim on the maker&rsquo;s support page and keep the ticket number.</li></ol>'},
+ {t:'Spotting fakes + the return window', b:'<p>Budget headphones are faked often, and the return window is your safety net.</p><ol><li>Buy from the brand store or a seller with a long, real review history — not the cheapest listing.</li><li>Check the box printing, the serial number and the maker&rsquo;s app or site for verification.</li><li>If the price is far below every other listing, assume it is a fake or a used piece.</li><li>Test everything — both earcups, mic, buttons, charging — inside the return window, and keep the box until it ends.</li></ol>'}
+];
+var DEFAULTS={answers:{use:'music',battery:'40',mic:'yes',taste:'bass'},eq:{bass:7,mids:6,treble:6}};
+var KEY='soundkit-v1';
+/* ---------- state ---------- */
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.answers&&s.eq)return s;}catch(e){}return {seen:false,coached:false,starred:[],target:null,answers:{use:'music',battery:'40',mic:'yes',taste:'bass'},eq:{bass:7,mids:6,treble:6}};}
+var state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function inr(n){return '₹'+Number(n).toLocaleString('en-IN');}
+function byId(id){for(var i=0;i<PHONES.length;i++)if(PHONES[i].id===id)return PHONES[i];return null;}
+function perHour(h){return Math.round(h.price/h.battery);}
+function scrollToEl(el){try{if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+
+/* ---------- scoring ---------- */
+function finderScore(h){
+  var a=state.answers,s=10,need=parseInt(a.battery,10);
+  var wantTaste=a.taste==='bass'?'bass-heavy':a.taste;
+  if(h.taste===wantTaste)s+=35;
+  else if(h.taste==='balanced'||wantTaste==='balanced')s+=15;
+  if(h.battery>=need)s+=25;
+  else if(h.battery>=need-15)s+=10;
+  if(a.use==='music')s+=h.driver>=50?20:(h.driver>=40?10:5);
+  else if(a.use==='calls')s+=h.btN>=5.4?20:(h.btN>=5.3?15:(h.btN>=5.2?10:5));
+  else if(a.use==='gaming')s+=h.id==='r430'?20:(h.btN>=5.3?10:5);
+  else if(a.use==='commute')s+=h.battery>=50?20:(h.battery>=40?12:5);
+  s+=h.price<=1000?10:(h.price<=1300?5:0);
+  return s;
+}
+function eqMatch(h){
+  var e=state.eq;
+  var d=Math.abs(e.bass-h.eq[0])+Math.abs(e.mids-h.eq[1])+Math.abs(e.treble-h.eq[2]);
+  return Math.round(100-d*100/30);
+}
+function combined(h){return finderScore(h)*0.6+eqMatch(h)*0.4;}
+function rankCmp(a,b){
+  var d=finderScore(b)-finderScore(a);
+  if(d)return d;
+  d=b.battery-a.battery;if(d)return d;
+  d=a.price-b.price;if(d)return d;
+  return a.id<b.id?-1:1;
+}
+function combinedCmp(a,b){
+  var d=combined(b)-combined(a);
+  if(d)return d;
+  d=b.battery-a.battery;if(d)return d;
+  d=a.price-b.price;if(d)return d;
+  return a.id<b.id?-1:1;
+}
+function tasteLabel(t){return t==='bass'?'bass-heavy':t;}
+function reasons(h){
+  var a=state.answers,r=[],need=parseInt(a.battery,10);
+  var wantTaste=a.taste==='bass'?'bass-heavy':a.taste;
