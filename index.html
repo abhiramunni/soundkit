@@ -538,7 +538,7 @@ var state=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s).replace(/[&<>"/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function inr(n){return '₹'+Number(n).toLocaleString('en-IN');}
 function byId(id){for(var i=0;i<PHONES.length;i++)if(PHONES[i].id===id)return PHONES[i];return null;}
 function perHour(h){return Math.round(h.price/h.battery);}
