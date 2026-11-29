@@ -191,3 +191,71 @@ td .sub2{font-size:.78rem;color:var(--ink2);font-weight:500}
 .set p{font-size:.9rem;color:var(--ink2)}
 footer{padding:34px 0 44px;color:var(--ink2);font-size:.86rem}
 footer .fine{border-top:1px solid var(--line);padding-top:16px}
+/* --- coach / sheet / toast --- */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(23,15,8,.55);display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.coach-card{background:var(--card);border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:26px;animation:up .35s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.coach-dots{display:flex;gap:6px;margin:12px 0}
+.coach-dots i{width:26px;height:6px;border-radius:99px;background:var(--line)}
+.coach-dots i.on{background:var(--bronze)}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(23,15,8,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet-card{background:var(--card);border-radius:22px 22px 0 0;max-width:560px;width:100%;padding:26px;max-height:82vh;overflow:auto;animation:up .3s ease}
+.sheet-card ol{padding-left:20px}
+.sheet-card li{margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);z-index:95;background:var(--ink);color:var(--cream);border-radius:999px;padding:11px 20px;font-weight:600;font-size:.92rem;opacity:0;transition:all .3s ease;pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:820px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .top3{grid-template-columns:1fr}
+  .faders{grid-template-columns:1fr;gap:18px}
+  .dealwatch{grid-template-columns:1fr}
+  .guides,.mylist,.settings{grid-template-columns:1fr}
+  .mast nav{display:none}
+  .hero{min-height:380px}
+}
+</style>
+</head>
+<body>
+<!-- intro -->
+<div id="intro" role="dialog" aria-label="SoundKit intro">
+  <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1 aria-label="SoundKit"><span>S</span><span>o</span><span>u</span><span>n</span><span>d</span><span>K</span><span>i</span><span>t</span></h1>
+  <p class="tag">Good sound, honest prices, no jargon.</p>
+  <div id="introBarWrap"><div id="introBar"></div></div>
+  <p class="tag small" id="introNote">Tuning the studio…</p>
+  <button id="introSkip" type="button">Skip intro</button>
+</div>
+
+<!-- masthead -->
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="9" width="4" height="12" rx="2" fill="#b07d3c"/><rect x="9" y="5" width="4" height="20" rx="2" fill="#d9a441"/><rect x="16" y="8" width="4" height="14" rx="2" fill="#c05b2e"/><rect x="23" y="11" width="4" height="8" rx="2" fill="#2b2118"/></svg>
+      SoundKit
+    </a>
+    <nav aria-label="Sections">
+      <a href="#finder">Finder</a><a href="#eq">EQ console</a><a href="#compare">Compare</a><a href="#deal">Deal watch</a><a href="#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- hero -->
+<section class="wrap" style="padding-top:22px">
+  <div class="hero">
+    <img src="soundkit-hero.webp" alt="Matte black over-ear headphones on a warm wooden desk beside a phone playing music in golden-hour light" fetchpriority="high">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="hero-in">
+      <p class="eyebrow">Over-ear headphones · under ₹1,500</p>
+      <h1>Good sound doesn&rsquo;t need ₹5,000.</h1>
+      <p class="sub">Answer 4 quick questions, tune the EQ faders, and SoundKit ranks 10 honest budget headphones for the way you actually listen.</p>
+    </div>
+  </div>
+
+  <div class="deal">
+    <div class="card deal-card">
+      <div class="meter" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 12h2l2-6 3 12 3-9 2 3h6"/></svg>
+      </div>
