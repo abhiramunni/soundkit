@@ -140,3 +140,54 @@ section{padding:34px 0 8px}
 .fader .desc{font-size:.85rem;color:#cbb694;margin-top:8px}
 .eq-note{margin-top:16px;font-size:.92rem;color:#e8d9bd;border-top:1px solid rgba(247,234,208,.18);padding-top:14px}
 /* --- shortlist rail --- */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.rcard{flex:0 0 248px;scroll-snap-align:start;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rcard .art{border-radius:14px;background:linear-gradient(150deg,var(--paper2),#eadfc6);padding:14px 10px 6px;display:flex;justify-content:center}
+.rcard .name{font-family:Fraunces,serif;font-size:1.1rem;font-weight:700;line-height:1.25}
+.rcard .specs{font-size:.85rem;color:var(--ink2)}
+.rcard .rowline{display:flex;justify-content:space-between;align-items:center}
+.rcard .price{font-size:1.2rem;font-weight:800}
+.match{font-size:.8rem;font-weight:800;color:var(--terra)}
+.match b{font-family:Fraunces,serif;font-size:1.05rem}
+/* --- compare table --- */
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools select{margin-left:auto;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;background:var(--card);color:var(--ink)}
+.tablewrap{overflow-x:auto;border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;min-width:760px;background:var(--card)}
+th,td{padding:11px 12px;text-align:left;font-size:.9rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--paper2);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+tr.rec td{background:#fdf3d7}
+td .nm{font-weight:700;white-space:normal}
+td .sub2{font-size:.78rem;color:var(--ink2);font-weight:500}
+.num{font-variant-numeric:tabular-nums}
+/* --- deal watch --- */
+.dealwatch{display:grid;grid-template-columns:1.2fr .8fr;gap:0;overflow:hidden}
+.dealwatch .chartbox{padding:20px;background:linear-gradient(160deg,var(--espresso2),var(--espresso));color:var(--cream)}
+.dealwatch .chartbox h3{color:var(--cream)}
+.dealwatch canvas{width:100%;height:180px;display:block}
+.dealwatch .verdictbox{padding:20px}
+.verdict{font-family:Fraunces,serif;font-size:1.2rem;font-weight:700;line-height:1.35}
+.target-form{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.target-form input{flex:1;min-width:130px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;background:var(--card);color:var(--ink)}
+/* --- photo band / guides / shortlist --- */
+.band{border-radius:22px;overflow:hidden;position:relative;min-height:300px;box-shadow:var(--shadow)}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+.band .cap{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(180deg,transparent,rgba(23,15,8,.82));color:#fdf8ee}
+.band .cap h2{color:#fdf8ee}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.guide{padding:18px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.guide:hover{border-color:var(--bronze)}
+.guide .g-ico{width:44px;height:44px;border-radius:12px;background:var(--paper2);display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:var(--bronze)}
+.guide p{font-size:.88rem;color:var(--ink2);margin-bottom:0}
+.mylist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.myitem{padding:16px;display:flex;gap:12px;align-items:center}
+.myitem .nm{font-weight:700}
+.empty{padding:26px;text-align:center;color:var(--ink2)}
+/* --- settings / footer --- */
+.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.set{padding:18px}
+.set p{font-size:.9rem;color:var(--ink2)}
+footer{padding:34px 0 44px;color:var(--ink2);font-size:.86rem}
+footer .fine{border-top:1px solid var(--line);padding-top:16px}
